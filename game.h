@@ -4,6 +4,7 @@
 #include <optional>
 
 #include "Snake.h"
+#include "Food.h"
 
 class Game
 {
@@ -13,5 +14,7 @@ public:
 
 private:
     sf::RenderWindow window;
+
     Snake snake;
+    Food food;
 };

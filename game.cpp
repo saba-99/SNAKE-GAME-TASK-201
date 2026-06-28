@@ -39,6 +39,8 @@ void Game::run()
 
         window.clear(sf::Color::Black);
 
+        food.draw(window);
+
         snake.draw(window);
 
         window.display();

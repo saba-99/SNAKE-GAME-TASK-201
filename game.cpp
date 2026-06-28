@@ -2,31 +2,45 @@
 
 Game::Game()
 {
-    // Create the game window
     window.create(sf::VideoMode({ 800, 600 }), "Snake Game");
-
-    // Limit the game to 60 FPS
-    window.setFramerateLimit(60);
+    window.setFramerateLimit(10);
 }
 
 void Game::run()
 {
     while (window.isOpen())
     {
-        // Check for events
         while (const std::optional event = window.pollEvent())
         {
-            // Close window when X button is clicked
             if (event->is<sf::Event::Closed>())
             {
                 window.close();
             }
+
+            if (event->is<sf::Event::KeyPressed>())
+            {
+                auto key = event->getIf<sf::Event::KeyPressed>();
+
+                if (key->code == sf::Keyboard::Key::Up)
+                    snake.moveUp();
+
+                else if (key->code == sf::Keyboard::Key::Down)
+                    snake.moveDown();
+
+                else if (key->code == sf::Keyboard::Key::Left)
+                    snake.moveLeft();
+
+                else if (key->code == sf::Keyboard::Key::Right)
+                    snake.moveRight();
+            }
         }
 
-        // Clear the window with black color
+        snake.move();
+
         window.clear(sf::Color::Black);
 
-        // Display everything
+        snake.draw(window);
+
         window.display();
     }
 }

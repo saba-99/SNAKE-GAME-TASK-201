@@ -3,6 +3,8 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 
+#include "Snake.h"
+
 class Game
 {
 public:
@@ -11,4 +13,5 @@ public:
 
 private:
     sf::RenderWindow window;
+    Snake snake;
 };

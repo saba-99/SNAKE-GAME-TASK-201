@@ -1,18 +1,36 @@
-#include "Food.h"
+#include "food.h"
+#include <cstdlib>
 
 Food::Food()
 {
-    // Food size
     food.setSize({ 20.f, 20.f });
-
-    // Food color
     food.setFillColor(sf::Color::Red);
+    spawn(800, 600);
+}
 
-    // Starting position
-    food.setPosition({ 300.f, 200.f });
+void Food::spawn(int windowWidth, int windowHeight)
+{
+    int x = (rand() % (windowWidth / 20)) * 20;
+    int y = (rand() % (windowHeight / 20)) * 20;
+    food.setPosition({ (float)x, (float)y });
 }
 
 void Food::draw(sf::RenderWindow& window)
 {
     window.draw(food);
+}
+
+int Food::getX()
+{
+    return (int)food.getPosition().x;
+}
+
+int Food::getY()
+{
+    return (int)food.getPosition().y;
+}
+
+void Food::setPosition(int x, int y)
+{
+    food.setPosition({ (float)x, (float)y });
 }

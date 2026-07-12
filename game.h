@@ -18,4 +18,5 @@ private:
     sf::Font font;
     sf::Text scoreText;
     sf::Text gameOverText;
+     
 };

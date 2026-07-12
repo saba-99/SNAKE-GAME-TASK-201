@@ -72,3 +72,4 @@ void Snake::draw(sf::RenderWindow& window)
 
 int Snake::getX() { return segments[0].x; }
 int Snake::getY() { return segments[0].y; }
+ 

@@ -14,7 +14,7 @@ public:
     void moveRight();
     void grow();
     bool checkSelfCollision();
-    bool isMoving(); // ADD THIS
+    bool isMoving(); 
     int getX();
     int getY();
 private:
@@ -24,4 +24,5 @@ private:
     int y;
     int speed;
     char direction;
+    
 };

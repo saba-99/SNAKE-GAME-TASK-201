@@ -52,6 +52,8 @@ void Game::run()
                 {
                     snake = Snake();
                     food.spawn(800, 600);
+
+
                     score = 0;
                     gameOver = false;
                 }
@@ -64,12 +66,13 @@ void Game::run()
 
             if (snake.getX() == food.getX() && snake.getY() == food.getY())
             {
+                
                 snake.grow();
                 food.spawn(800, 600);
                 score += 10;
             }
 
-            // only check collision after snake starts moving
+
             if (snake.checkSelfCollision() && snake.isMoving())
             {
                 gameOver = true;
